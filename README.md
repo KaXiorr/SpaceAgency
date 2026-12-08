@@ -3,6 +3,9 @@
 Aplikacja desktopowa (Python 3.10+, **Tkinter + SQLite**) do zarządzania rakietami, misjami, personelem,
 kontraktami i finansami prywatnej firmy kosmicznej.
 
+<img width="1919" height="1013" alt="image" src="https://github.com/user-attachments/assets/43ef461f-df47-4380-8b2c-243169dd24aa" />
+
+
 ## Uruchomienie
 ```
 pip install -r requirements.txt     # tylko reportlab (raporty PDF)

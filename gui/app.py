@@ -25,6 +25,8 @@ from gui.views.parts import PartsView
 from gui.views.rockets import RocketsView
 from gui.views.statistics import StatisticsView
 from gui.widgets import FormDialog, money
+from PIL import Image, ImageTk
+from pathlib import Path
 
 NAV = [
     ("dashboard", "Pulpit", "dashboard", DashboardView),
@@ -40,21 +42,12 @@ NAV = [
     ("audit", "Dziennik zmian", "audit", AuditView),
 ]
 
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
-def draw_logo(canvas, cx, cy, size=1.0):
-    """Logo: rakieta w świecącym kole."""
-    for i in range(8):
-        r = (34 - i * 2.5) * size
-        canvas.create_oval(cx - r, cy - r, cx + r, cy + r, outline="", fill=mix("#0e1630", C["accent_dark"], i / 9))
-    s = size
-    canvas.create_polygon(cx, cy - 18 * s, cx + 7 * s, cy - 4 * s, cx + 7 * s, cy + 9 * s, cx - 7 * s, cy + 9 * s,
-                          cx - 7 * s, cy - 4 * s, fill="#e9efff", outline="")
-    canvas.create_polygon(cx - 7 * s, cy + 2 * s, cx - 14 * s, cy + 13 * s, cx - 7 * s, cy + 9 * s, fill=C["accent"],
-                          outline="")
-    canvas.create_polygon(cx + 7 * s, cy + 2 * s, cx + 14 * s, cy + 13 * s, cx + 7 * s, cy + 9 * s, fill=C["accent"],
-                          outline="")
-    canvas.create_oval(cx - 3 * s, cy - 6 * s, cx + 3 * s, cy, fill=C["accent"], outline="")
-    canvas.create_polygon(cx - 4 * s, cy + 10 * s, cx, cy + 19 * s, cx + 4 * s, cy + 10 * s, fill="#ff9f1a", outline="")
+def load_logo(size):
+    image = Image.open(ASSETS / "SAlogo.png").convert("RGBA")
+    image = image.resize(size, Image.Resampling.LANCZOS)
+    return ImageTk.PhotoImage(image)
 
 
 class LoginFrame(ttk.Frame):
@@ -66,9 +59,12 @@ class LoginFrame(ttk.Frame):
         card = ttk.Frame(self.sky, style="Card.TFrame", padding=(40, 32))
         self._win = self.sky.create_window(0, 0, window=card, anchor="center")
         self.sky.bind("<Configure>", lambda _e: self._center(), add="+")
-
-        logo = tk.Canvas(card, width=76, height=76, bg=C["panel"], highlightthickness=0)
-        draw_logo(logo, 38, 38)
+        self.logo_image = load_logo((76, 76))
+        logo = tk.Label(
+            card,
+            image=self.logo_image,
+            bg=C["panel"]
+        )
         logo.grid(row=0, column=0, columnspan=2)
         ttk.Label(card, text="SpaceAgency", style="PTitle.TLabel").grid(row=1, column=0, columnspan=2, pady=(6, 0))
         ttk.Label(card, text="Menedżer prywatnej agencji kosmicznej", style="PMuted.TLabel").grid(
@@ -190,8 +186,12 @@ class SpaceAgencyApp:
         side.grid_propagate(False)
         brand = ttk.Frame(side, style="Sidebar.TFrame")
         brand.pack(fill="x", padx=16, pady=(20, 12))
-        logo = tk.Canvas(brand, width=44, height=44, bg=C["side"], highlightthickness=0)
-        draw_logo(logo, 22, 22, 0.62)
+        self.sidebar_logo_image = load_logo((44, 44))
+        logo = tk.Label(
+            brand,
+            image=self.sidebar_logo_image,
+            bg=C["side"]
+        )
         logo.pack(side="left")
         ttk.Label(brand, text="SpaceAgency", style="SideBrand.TLabel").pack(side="left", padx=(8, 0))
 

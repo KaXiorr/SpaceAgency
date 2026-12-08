@@ -3,6 +3,8 @@ import math
 import random
 import time
 import tkinter as tk
+from PIL import Image, ImageTk, ImageOps
+from pathlib import Path
 
 from gui.theme import C, FF, mix
 
@@ -80,8 +82,6 @@ class Starfield(tk.Canvas):
     def _populate(self):
         self.delete("bg")            # nie "all" – w canvasie siedzi osadzone okno (karta logowania)
         w, h = self._size
-        self._glow(w * 0.18, h * 0.25, max(w, h) * 0.42, "#1d3170")
-        self._glow(w * 0.88, h * 0.85, max(w, h) * 0.45, "#34196b")
         self.stars = []
         for _ in range(self.count):
             size = random.choice((1, 1, 1, 2, 2, 3))
@@ -130,15 +130,57 @@ class Starfield(tk.Canvas):
 class HeroBanner(tk.Canvas):
     """Baner pulpitu: gradient, gwiazdy, planeta z pierścieniem orbity i krążącym satelitą."""
 
+    
     def __init__(self, parent, height=124):
         super().__init__(parent, height=height, bg=C["panel"], highlightthickness=1,
-                         highlightbackground=C["border"], bd=0)
+                        highlightbackground=C["border"], bd=0)
+
+        assets = Path(__file__).resolve().parent.parent / "assets"
+
+        self.background_original = Image.open(
+            assets / "SpaceBackground.jpg"
+        ).convert("RGB")
+
+        self.background_image = None
+        self.bind("<Configure>", self._on_configure)
+
+        planet_img = Image.open(assets / "earth.png").convert("RGBA")
+        satellite_img = Image.open(assets / "satelita.png").convert("RGBA")
+
+        self.planet_image = ImageTk.PhotoImage(
+            planet_img.resize((100, 100), Image.Resampling.LANCZOS)
+        )
+
+        self.satellite_image = ImageTk.PhotoImage(
+            satellite_img.resize((32, 32), Image.Resampling.LANCZOS)
+        )
+
         self.title, self.subtitle = "SpaceAgency", ""
         self._angle, self._geo, self._running = 0.0, None, True
-        self._stars = [(random.random(), random.random(), random.choice((1, 2))) for _ in range(60)]
-        self.bind("<Configure>", lambda e: self._draw())
+        self._stars = [
+            (random.random(), random.random(), random.choice((1, 2)))
+            for _ in range(60)
+        ]
+
         self.bind("<Destroy>", lambda e: setattr(self, "_running", e.widget is not self))
         self.after(40, self._tick)
+    
+    def _on_configure(self, event=None):
+        width = self.winfo_width()
+        height = self.winfo_height()
+
+        if width <= 1 or height <= 1:
+            return
+
+        resized = ImageOps.fit(
+            self.background_original,
+            (width, height),
+            method=Image.Resampling.LANCZOS
+        )
+
+        self.background_image = ImageTk.PhotoImage(resized)
+
+        self._draw()
 
     def set_text(self, title, subtitle):
         self.title, self.subtitle = title, subtitle
@@ -146,34 +188,77 @@ class HeroBanner(tk.Canvas):
             self.itemconfigure("title", text=title)
             self.itemconfigure("sub", text=subtitle)
 
+    
     def _draw(self):
         self.delete("all")
+
         w, h = self.winfo_width(), self.winfo_height()
-        if w < 50:
+        if w < 50 or self.background_image is None:
             return
-        bands = 48
-        for i in range(bands):
-            self.create_rectangle(w * i / bands, 0, w * (i + 1) / bands + 1, h, outline="",
-                                  fill=mix("#16275a", "#0b1230", (i / bands) ** 0.7))
-        for fx, fy, size in self._stars:
-            self.create_oval(fx * w, fy * h, fx * w + size, fy * h + size, fill=mix("#16275a", "#ffffff", 0.7),
-                             outline="")
-        cx, cy, radius = w - 150, h / 2, 40
-        for i in range(10):                                      # poświata atmosfery
-            r = radius + 26 - i * 2.6
-            self.create_oval(cx - r, cy - r, cx + r, cy + r, outline="", fill=mix("#16275a", C["accent"], i / 22))
-        self.create_oval(cx - 112, cy - 24, cx + 112, cy + 24, outline=mix("#16275a", C["accent_hover"], 0.5),
-                         width=1, tags="orbit")
-        for i in range(12):                                      # planeta z cieniowaniem
-            r = radius * (1 - i / 14)
-            self.create_oval(cx - r - i * 0.8, cy - r - i * 0.8, cx + r - i * 0.8, cy + r - i * 0.8, outline="",
-                             fill=mix("#2a3f9a", "#8fb2ff", i / 12), tags="planet")
-        self.create_oval(cx - radius, cy - radius, cx + radius, cy + radius, outline="", tags="planet", fill="")
-        self.sat = self.create_oval(0, 0, 8, 8, fill="#ffffff", outline=C["accent_hover"], width=2)
+
+        # Tło — musi być narysowane jako pierwsze
+        self.create_image(
+            0, 0,
+            image=self.background_image,
+            anchor="nw",
+            tags="background"
+        )
+
+        self.create_image(
+            0, 0,
+            image=self.background_image,
+            anchor="nw"
+        )
+
+        # Pozycja planety
+        cx, cy = w - 150, h / 2
+
+        # Orbita
+        self.create_oval(
+            cx - 112, cy - 24,
+            cx + 112, cy + 24,
+            outline=mix("#16275a", C["accent_hover"], 0.5),
+            width=1,
+            tags="orbit"
+        )
+
+        # Planeta
+        self.planet = self.create_image(
+            cx, cy,
+            image=self.planet_image,
+            tags="planet"
+        )
+
+        # Satelita
+        self.sat = self.create_image(
+            cx + 112, cy,
+            image=self.satellite_image,
+            tags="satellite"
+        )
+
         self._geo = (cx, cy, 112, 24)
-        self.create_text(28, h / 2 - 14, text=self.title, anchor="w", fill=C["text"], font=(FF, 20, "bold"),
-                         tags="title")
-        self.create_text(28, h / 2 + 18, text=self.subtitle, anchor="w", fill=C["muted"], font=(FF, 10), tags="sub")
+
+        # Teksty
+        self.create_text(
+            28, h / 2 - 14,
+            text=self.title,
+            anchor="w",
+            fill=C["text"],
+            font=(FF, 20, "bold"),
+            tags="title"
+        )
+
+        self.create_text(
+            28, h / 2 + 18,
+            text=self.subtitle,
+            anchor="w",
+            fill=C["muted"],
+            font=(FF, 10),
+            tags="sub"
+        )
+
+
+        self._geo = (cx, cy, 112, 24)
 
     def _tick(self):
         if not self._running:
@@ -183,7 +268,7 @@ class HeroBanner(tk.Canvas):
                 cx, cy, rx, ry = self._geo
                 self._angle += 0.035
                 x, y = cx + rx * math.cos(self._angle), cy + ry * math.sin(self._angle)
-                self.coords(self.sat, x - 4, y - 4, x + 4, y + 4)
+                self.coords(self.sat, x, y)
                 if math.sin(self._angle) < 0:                    # satelita za planetą
                     self.tag_lower(self.sat, "planet")
                 else:

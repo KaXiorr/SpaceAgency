@@ -1,4 +1,4 @@
-"""Stałe słownikowe oraz specyfikacje pól wszystkich encji."""
+"""Zawiera dostępne opcje i opisy pól używanych w formularzach."""
 from datetime import date
 
 from core.validation import FieldSpec
@@ -26,6 +26,7 @@ DESTINATIONS = {
 
 
 def _today():
+    """Zwraca dzisiejszą datę w formacie używanym w formularzach."""
     return date.today().isoformat()
 
 

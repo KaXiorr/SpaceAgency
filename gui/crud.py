@@ -1,4 +1,4 @@
-"""Bazowy widok tabelaryczny CRUD: wyszukiwanie, filtry, sortowanie, dodawanie/edycja/usuwanie."""
+"""Wspólny ekran listy danych z wyszukiwaniem, filtrami i edycją."""
 import tkinter as tk
 from tkinter import ttk
 

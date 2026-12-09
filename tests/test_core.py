@@ -1,3 +1,5 @@
+"""Sprawdza obliczenia, zapisywanie danych, konta i import plików."""
+
 import os
 import tempfile
 import unittest
@@ -11,6 +13,8 @@ from core.services import ServiceHub
 
 
 class FixedRng:
+    """Generator zwracający stały wynik, przydatny w testach startu."""
+
     def __init__(self, value):
         self.value = value
 
@@ -19,6 +23,8 @@ class FixedRng:
 
 
 class CoreTests(unittest.TestCase):
+    """Zestaw testów dla najważniejszych funkcji aplikacji."""
+
     def setUp(self):
         self.db = Database(":memory:").connect()
         self.s = ServiceHub(self.db)

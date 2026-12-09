@@ -1,4 +1,4 @@
-"""Animacje: tweening, gwiezdne tło, baner z orbitującym satelitą, licznik liczb."""
+"""Dodaje animacje tła, liczb i banerów w aplikacji."""
 import math
 import random
 import time
@@ -12,10 +12,12 @@ ANIMATIONS = True   # False wyłącza wszystkie animacje (stan końcowy ustawian
 
 
 def ease_out_cubic(t):
+    """Spowalnia animację pod koniec ruchu, żeby wyglądała naturalniej."""
     return 1 - (1 - t) ** 3
 
 
 def ease_in_out(t):
+    """Łagodnie rozpoczyna i kończy animację."""
     return t * t * (3 - 2 * t)
 
 

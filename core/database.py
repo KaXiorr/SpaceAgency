@@ -1,4 +1,4 @@
-"""Połączenie z SQLite, schemat, dane demonstracyjne, dziennik zmian."""
+"""Tworzy bazę danych, przykładowe wpisy i historię zmian."""
 import os
 import sqlite3
 from contextlib import contextmanager

@@ -1,9 +1,11 @@
-"""Obliczenia misji: koszt, szansa powodzenia, kontrola warunków startu."""
+"""Oblicza koszt misji, szansę powodzenia i gotowość do startu."""
 from core.models import G  # noqa: F401  (stała używana pośrednio w Rocket)
 from core.schemas import DESTINATIONS
 
 
 class CostBreakdown:
+    """Przechowuje koszty misji rozdzielone na kilka prostych pozycji."""
+
     def __init__(self, refurbishment, fuel, payload_handling, crew, ground):
         self.refurbishment = refurbishment
         self.fuel = fuel
@@ -26,6 +28,7 @@ class CostBreakdown:
 
 
 class MissionCalculator:
+    """Oblicza koszt misji, szansę powodzenia i warunki startu."""
     REFURBISHMENT_RATE = 0.06       # % kosztu budowy rakiety zużywane w jednej misji
     FUEL_PRICE_PER_KG = 2.0
     PAYLOAD_RATE_PER_KG = 1200.0    # razy mnożnik celu
@@ -37,9 +40,11 @@ class MissionCalculator:
 
     @staticmethod
     def destination_factor(destination):
+        """Zwraca mnożnik kosztu i trudności dla wybranego celu misji."""
         return DESTINATIONS.get(destination, 1.0)
 
     def breakdown(self, rocket, payload_kg, destination, duration_days, crew):
+        """Przygotowuje zestawienie kosztów planowanej misji."""
         factor = self.destination_factor(destination)
         return CostBreakdown(
             refurbishment=rocket.total_cost * self.REFURBISHMENT_RATE,
@@ -50,6 +55,7 @@ class MissionCalculator:
         )
 
     def success_probability(self, rocket, destination, crew):
+        """Szacuje szansę powodzenia na podstawie rakiety, celu i doświadczenia."""
         base = rocket.reliability / 100.0
         penalty = min(0.40, 0.025 * (self.destination_factor(destination) - 1))
         avg_experience = sum(m.experience_years for m in crew) / len(crew) if crew else 0

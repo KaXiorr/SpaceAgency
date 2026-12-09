@@ -1,3 +1,5 @@
+"""Pokazuje rakiety, ich parametry i przypisane części."""
+
 import tkinter as tk
 from tkinter import ttk
 
@@ -6,6 +8,8 @@ from gui.widgets import Column, decimal1, money, number, themed_listbox
 
 
 class RocketsView(CrudView):
+    """Pozwala zarządzać rakietami i podglądać ich części."""
+
     title = "Rakiety"
     subtitle = "Projektuj rakiety i sprawdzaj ich parametry techniczne."
     service_name = "rockets"

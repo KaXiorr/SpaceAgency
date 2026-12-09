@@ -1,4 +1,4 @@
-"""Główne okno: logowanie z animowanym tłem, nawigacja boczna, przejścia między widokami, toasty."""
+"""Tworzy główne okno, logowanie i przełączanie ekranów."""
 import logging
 import math
 import tkinter as tk
@@ -45,12 +45,15 @@ NAV = [
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 def load_logo(size):
+    """Wczytuje i dopasowuje logo do podanego rozmiaru."""
     image = Image.open(ASSETS / "SAlogo.png").convert("RGBA")
     image = image.resize(size, Image.Resampling.LANCZOS)
     return ImageTk.PhotoImage(image)
 
 
 class LoginFrame(ttk.Frame):
+    """Pokazuje formularz logowania i tworzenia konta."""
+
     def __init__(self, parent, app):
         super().__init__(parent, style="Content.TFrame")
         self.app, self._dy, self._dx = app, 46.0, 0.0
@@ -128,6 +131,8 @@ class LoginFrame(ttk.Frame):
 
 
 class SpaceAgencyApp:
+    """Łączy widoki, usługi i wspólne komunikaty aplikacji."""
+
     def __init__(self, root, db_path):
         self.root = root
         root.title("SpaceAgency – Menedżer prywatnej agencji kosmicznej")

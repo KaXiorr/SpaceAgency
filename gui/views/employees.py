@@ -1,8 +1,12 @@
+"""Pokazuje dane pracowników i pozwala je edytować."""
+
 from gui.crud import CrudView
 from gui.widgets import Column, money
 
 
 class EmployeesView(CrudView):
+    """Pozwala przeglądać i edytować personel agencji."""
+
     title = "Personel"
     subtitle = "Astronauci, piloci, inżynierowie i kontrolerzy lotu."
     service_name = "employees"

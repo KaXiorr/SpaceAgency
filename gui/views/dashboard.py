@@ -1,3 +1,5 @@
+"""Pokazuje budżet, najbliższe misje i podsumowanie agencji."""
+
 import tkinter as tk
 from datetime import date
 from tkinter import ttk
@@ -9,6 +11,8 @@ from gui.widgets import money
 
 
 class DashboardView(ttk.Frame):
+    """Pokazuje najważniejsze informacje o bieżącym stanie agencji."""
+
     title = "Pulpit"
 
     def __init__(self, parent, app):

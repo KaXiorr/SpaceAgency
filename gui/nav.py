@@ -1,4 +1,4 @@
-"""Pozycje menu bocznego rysowane na Canvas: ikony wektorowe + animowany hover/aktywacja."""
+"""Buduje menu boczne i zaznacza wybrany ekran."""
 import tkinter as tk
 
 from gui.anim import tween
@@ -53,6 +53,8 @@ def draw_icon(cv, name, x, y, color):
 
 
 class NavItem(tk.Canvas):
+    """Rysuje przycisk menu bocznego z ikoną i zaznaczeniem aktywnego widoku."""
+
     HEIGHT = 42
 
     def __init__(self, parent, key, text, icon, command):

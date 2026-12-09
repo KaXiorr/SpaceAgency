@@ -1,4 +1,4 @@
-"""Klasy domenowe: części (dziedziczenie), rakieta, pracownicy (polimorfizm kosztu misji)."""
+"""Opisuje rakiety, ich części i pracowników agencji."""
 G = 9.81  # m/s^2
 
 
@@ -76,6 +76,7 @@ class Part:
 
 
 class Engine(Part):
+    """Część rakiety, która dodaje ciąg silników."""
     part_type = "Silnik"
 
     def __init__(self, *args, thrust_kn=0.0):
@@ -91,6 +92,7 @@ class Engine(Part):
 
 
 class Module(Part):
+    """Część rakiety zwiększająca dostępną pojemność ładunku."""
     part_type = "Moduł"
 
     def __init__(self, *args, payload_kg=0.0):
@@ -108,6 +110,8 @@ class Module(Part):
 
 # ============================================================ RAKIETA
 class Rocket:
+    """Opisuje rakietę oraz jej części i podstawowe parametry."""
+
     def __init__(self, rocket_id, name, fuel_type, stages, fuel_mass_kg, status,
                  notes="", created_at="", parts=None):
         self.id = rocket_id
@@ -209,21 +213,25 @@ class Employee:
 
 
 class Astronaut(Employee):
+    """Pracownik rozliczany według stawki dla astronautów."""
     role = "Astronauta"
     MULTIPLIER = 1.5
 
 
 class Pilot(Employee):
+    """Pracownik rozliczany według stawki dla pilotów."""
     role = "Pilot"
     MULTIPLIER = 1.3
 
 
 class Engineer(Employee):
+    """Inżynier pracujący przy starcie i pierwszych dniach misji."""
     role = "Inżynier"
     MAX_BILLABLE_DAYS = 7      # inżynierowie pracują przy starcie i pierwszych dniach lotu
 
 
 class FlightController(Employee):
+    """Kontroler lotu wspierający misję z centrum kontroli."""
     role = "Kontroler lotu"
     MAX_BILLABLE_DAYS = 14
 
@@ -232,6 +240,7 @@ ROLE_CLASSES = {c.role: c for c in (Astronaut, Pilot, Engineer, FlightController
 
 
 def employee_from_row(row):
+    """Tworzy właściwy rodzaj pracownika na podstawie wiersza z bazy."""
     cls = ROLE_CLASSES.get(row["role"], Employee)
     return cls(row["id"], row["first_name"], row["last_name"], row["daily_rate"],
                row["experience_years"], row["status"])

@@ -1,10 +1,12 @@
-"""Eksport i import CSV (separator ';', UTF-8 z BOM – otwiera się poprawnie w Excelu)."""
+"""Zapisuje dane do plików CSV i wczytuje je z powrotem."""
 import csv
 
 from core.errors import AppError, ValidationError
 
 
 class ImportResult:
+    """Zbiera liczbę zaimportowanych wierszy i błędy z pliku CSV."""
+
     def __init__(self):
         self.imported = 0
         self.errors = []     # komunikaty z numerem wiersza

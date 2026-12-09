@@ -1,4 +1,4 @@
-"""Generowanie raportów PDF (reportlab) z danych w bazie."""
+"""Tworzy pliki PDF z podsumowaniem danych agencji."""
 import os
 from datetime import datetime
 from xml.sax.saxutils import escape
@@ -31,10 +31,12 @@ _PL = str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ"
 
 
 def money(value):
+    """Formatuje kwotę do pokazania w raporcie."""
     return f"{value:,.0f} $".replace(",", " ")
 
 
 class PdfReport:
+    """Buduje raport PDF z podsumowaniem danych agencji."""
     SCOPES = {"full": "Raport pełny", "missions": "Raport misji", "finance": "Raport finansowy"}
 
     def __init__(self, services):
@@ -61,6 +63,7 @@ class PdfReport:
 
     # ------------------------------------------------------------------ budowanie dokumentu
     def generate(self, path, scope="full", include_chart=True):
+        """Zapisuje wybrany rodzaj raportu do wskazanego pliku."""
         if scope not in self.SCOPES:
             raise BusinessError("Nieznany zakres raportu.")
         styles = self._styles()

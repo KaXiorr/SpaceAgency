@@ -1,3 +1,5 @@
+"""Pokazuje saldo agencji oraz listę wpływów i wydatków."""
+
 import tkinter as tk
 from tkinter import ttk
 
@@ -6,6 +8,8 @@ from gui.widgets import Column, money
 
 
 class FinanceView(CrudView):
+    """Pokazuje wpływy i wydatki oraz umożliwia ich rejestrowanie."""
+
     title = "Budżet agencji"
     subtitle = "Saldo agencji i wszystkie wpływy oraz wydatki."
     service_name = "finance"

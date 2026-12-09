@@ -1,3 +1,5 @@
+"""Pozwala planować misje, wybierać załogę i przeprowadzać starty."""
+
 import tkinter as tk
 from tkinter import ttk
 
@@ -10,7 +12,7 @@ from gui.widgets import Column, money, number, themed_listbox
 
 
 class CrewDialog(tk.Toplevel):
-    """Wybór załogi misji (lista wielokrotnego wyboru aktywnych pracowników)."""
+    """Okno wyboru aktywnych pracowników do załogi misji."""
 
     def __init__(self, parent, mission, employees, current_ids, on_save):
         top = parent.winfo_toplevel()
@@ -79,6 +81,8 @@ class CrewDialog(tk.Toplevel):
 
 
 class MissionsView(CrudView):
+    """Pozwala planować misje oraz obsługiwać ich start i anulowanie."""
+
     title = "Misje kosmiczne"
     subtitle = "Planuj misje, przydzielaj załogę i wykonuj starty."
     service_name = "missions"

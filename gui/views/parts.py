@@ -1,8 +1,12 @@
+"""Pozwala zarządzać silnikami i modułami rakiet."""
+
 from gui.crud import CrudView
 from gui.widgets import Column, money, number
 
 
 class PartsView(CrudView):
+    """Pozwala zarządzać silnikami i modułami przypisanymi do rakiet."""
+
     title = "Silniki i moduły"
     subtitle = "Silniki i moduły składające się na każdą rakietę."
     service_name = "parts"

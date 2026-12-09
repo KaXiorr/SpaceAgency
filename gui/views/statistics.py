@@ -1,3 +1,5 @@
+"""Pokazuje podsumowania i wykresy dotyczące misji."""
+
 import tkinter as tk
 from tkinter import ttk
 
@@ -8,6 +10,8 @@ from gui.widgets import BarChart, DonutChart, money
 
 
 class StatisticsView(ttk.Frame):
+    """Pokazuje statystyki skuteczności, kosztów i wyników misji."""
+
     title = "Statystyki"
 
     def __init__(self, parent, app):

@@ -1,3 +1,5 @@
+"""Sprawdza ekrany aplikacji bez otwierania prawdziwego okna."""
+
 import sys, types, tempfile, os, time, random
 sys.path.insert(0, "/home/claude/SpaceAgency")
 
@@ -5,6 +7,8 @@ EMPTY = {"selection", "get_children", "winfo_children", "curselection", "childre
 SIZES = {"winfo_width", "winfo_height", "winfo_reqwidth", "winfo_reqheight", "winfo_rootx", "winfo_rooty"}
 
 class FakeW:
+    """Prosta atrapa widgetu, która pozwala uruchomić GUI w teście."""
+
     def __init__(self, *a, **k):
         self.a, self.k = a, k
     def __getattr__(self, name):
@@ -26,11 +30,16 @@ class FakeW:
 
 # prawdziwy słownik atrybutów dla tween (widget.__dict__.setdefault)
 class W(FakeW):
+    """Atrapa widgetu z domyślną wartością tekstową."""
+
     pass
 def mk(name):
+    """Tworzy atrapę widgetu na podstawie jego nazwy."""
     return type(name, (W,), {})
 
 class Var:
+    """Zastępuje zmienną Tkinter zwykłą wartością w teście."""
+
     def __init__(self, *a, value=None, **k): self.v = value
     def get(self): return self.v if self.v is not None else ""
     def set(self, v): self.v = v

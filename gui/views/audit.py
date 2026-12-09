@@ -1,8 +1,12 @@
+"""Pokazuje historię zmian zapisanych w bazie danych."""
+
 from gui.crud import CrudView
 from gui.widgets import Column
 
 
 class AuditView(CrudView):
+    """Pokazuje, kto i kiedy wykonał operacje na danych."""
+
     title = "Dziennik zmian"
     subtitle = "Kto, kiedy i co zmienił w bazie danych."
     service_name = "audit"

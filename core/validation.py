@@ -1,4 +1,4 @@
-"""Opis pól formularza (FieldSpec) i walidacja – jedno źródło prawdy dla GUI, serwisów i importu CSV."""
+"""Sprawdza, czy dane wpisane przez użytkownika są poprawne."""
 import math
 from datetime import datetime
 

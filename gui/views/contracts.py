@@ -1,8 +1,12 @@
+"""Pokazuje listę kontraktów i pozwala zmieniać ich status."""
+
 from gui.crud import CrudView
 from gui.widgets import Column, money, number
 
 
 class ContractsView(CrudView):
+    """Pozwala sprawdzać oferty oraz zmieniać status kontraktów."""
+
     title = "Kontrakty i nagrody"
     subtitle = "Oferty, przyjęte zlecenia oraz nagrody i kary umowne."
     service_name = "contracts"

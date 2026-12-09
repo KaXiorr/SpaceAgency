@@ -1,4 +1,4 @@
-"""Jedna konfiguracja wyglądu (kolory, czcionki, style ttk) dla całej aplikacji."""
+"""Ustawia wspólne kolory i wygląd elementów aplikacji."""
 import tkinter as tk
 from tkinter import ttk
 
@@ -23,6 +23,7 @@ def mix(c1, c2, t):
 
 
 def apply_theme(root):
+    """Ustawia wspólne kolory i style widżetów aplikacji."""
     s = ttk.Style(root)
     s.theme_use("clam")
     root.configure(bg=C["bg"])

@@ -1,4 +1,4 @@
-"""Wielokrotnego użytku elementy GUI: formularz modalny, wykresy, formatowanie."""
+"""Zawiera elementy używane na wielu ekranach, np. formularze i wykresy."""
 import logging
 import tkinter as tk
 from tkinter import ttk
@@ -11,18 +11,22 @@ from gui.theme import C, FF, FONT_BOLD, mix, style_text_widget
 
 # ----------------------------------------------------------------------------- formatowanie
 def money(value):
+    """Formatuje liczbę jako kwotę w dolarach."""
     return "" if value is None else f"{value:,.0f} $".replace(",", " ")
 
 
 def number(value):
+    """Formatuje liczbę całkowitą z odstępami między tysiącami."""
     return "" if value is None else f"{value:,.0f}".replace(",", " ")
 
 
 def decimal1(value):
+    """Formatuje liczbę z jednym miejscem po przecinku."""
     return "" if value is None else f"{value:.1f}"
 
 
 def percent(value):
+    """Formatuje liczbę jako procent."""
     return "" if value is None else f"{value * 100:.0f}%"
 
 
@@ -302,6 +306,7 @@ class DonutChart(tk.Canvas):
 
 
 def themed_listbox(parent, height=5, selectmode="browse"):
+    """Tworzy listę z kolorami pasującymi do reszty aplikacji."""
     box = tk.Listbox(parent, height=height, selectmode=selectmode, exportselection=False, font=("Segoe UI", 9))
     style_text_widget(box)
     return box

@@ -24,29 +24,51 @@ Testy logiki (bez GUI): `python -m unittest discover -s tests -v`
 * Raport PDF: jeśli brakuje `reportlab`, aplikacja proponuje jego automatyczną instalację (pip).
 * Animacje wyłączysz ustawiając `ANIMATIONS = False` w `gui/anim.py`.
 
-## Struktura
-```
-main.py                 punkt startowy
-core/                   logika – zero zależności od GUI
-  database.py           SQLite: schemat, transakcje, dane demo, dziennik zmian
-  schemas.py            słowniki + specyfikacje pól (FieldSpec) wszystkich encji
-  validation.py         FieldSpec.parse / validate_record (jedno źródło walidacji)
-  models.py             Part -> Engine/Module, Rocket, Employee -> Astronaut/Pilot/Engineer/FlightController
-  calculator.py         koszt misji, szansa powodzenia, warunki startu
-  services.py           Repository (CRUD) + serwisy domenowe, start/anulowanie misji, statystyki
-  auth.py               konta, hashowanie haseł PBKDF2-HMAC-SHA256 + sól
-  csv_io.py             eksport/import CSV z walidacją wierszy
-  reports.py            raport PDF (reportlab)
-gui/
-  theme.py              wspólne kolory, czcionki, style ttk
-  widgets.py            FormDialog (formularz modalny), wykresy Canvas, formatowanie
-  crud.py               CrudView – wspólny widok tabeli (szukanie/filtry/sortowanie/CRUD)
-  app.py                logowanie, menu boczne, pasek stanu
-  views/                Pulpit, Rakiety, Części, Misje, Personel, Kontrakty, Budżet, Historia,
-                        Statystyki, Raporty i dane, Dziennik zmian
-tests/test_core.py      19 testów jednostkowych logiki
-tests/smoke_gui_fake.py uruchamia kod GUI na atrapie tkintera (do CI bez ekranu)
-```
+## Struktura plików
+
+Każdy skrypt `.py` zaczyna się krótkim opisem swojej roli. Poniżej znajduje się mapa plików:
+
+- `main.py` — uruchamia program.
+- `core/` — logika, dane i zasady działania aplikacji:
+  - `__init__.py` — opis wspólnych modułów.
+  - `auth.py` — zakładanie kont i logowanie.
+  - `calculator.py` — koszt i szansa powodzenia misji.
+  - `csv_io.py` — zapisywanie i wczytywanie plików CSV.
+  - `database.py` — baza danych, przykładowe dane i historia zmian.
+  - `errors.py` — błędy i komunikaty aplikacji.
+  - `models.py` — rakiety, części i pracownicy.
+  - `reports.py` — tworzenie raportów PDF.
+  - `schemas.py` — opcje i pola formularzy.
+  - `services.py` — zapisywanie i pobieranie danych oraz zasady misji.
+  - `validation.py` — sprawdzanie danych wpisanych w formularzach.
+- `gui/` — okna i elementy interfejsu:
+  - `__init__.py` — pakiet interfejsu.
+  - `anim.py` — animacje tła i elementów ekranów.
+  - `app.py` — główne okno, logowanie i przełączanie ekranów.
+  - `crud.py` — wspólna obsługa list, wyszukiwania, filtrów i edycji.
+  - `dialogs.py` — okna z komunikatami i pytaniami.
+  - `launch.py` — animacja startu rakiety.
+  - `nav.py` — menu boczne.
+  - `theme.py` — kolory i wygląd elementów.
+  - `toast.py` — krótkie komunikaty w oknie programu.
+  - `widgets.py` — formularze, wykresy i formatowanie tekstu.
+  - `views/` — osobne ekrany aplikacji:
+    - `__init__.py` — pakiet ekranów.
+    - `audit.py` — dziennik zmian.
+    - `contracts.py` — kontrakty.
+    - `dashboard.py` — pulpit agencji.
+    - `data_exchange.py` — raporty PDF i pliki CSV.
+    - `employees.py` — personel.
+    - `finance.py` — budżet i transakcje.
+    - `history.py` — historia misji.
+    - `missions.py` — planowanie, załoga i starty.
+    - `parts.py` — silniki i moduły.
+    - `rockets.py` — rakiety.
+    - `statistics.py` — podsumowania i wykresy.
+- `tests/` — pliki sprawdzające działanie programu:
+  - `__init__.py` — pakiet testów.
+  - `test_core.py` — sprawdzanie logiki i zapisu danych.
+  - `smoke_gui_fake.py` — sprawdzanie ekranów bez otwierania okna programu.
 
 ## Tabele SQLite
 `Rockets`, `RocketParts`, `Missions`, `Employees`, `Contracts`, `MissionHistory` (wymagane) oraz pomocnicze:

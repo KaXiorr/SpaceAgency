@@ -1,4 +1,4 @@
-"""Wyjątki aplikacji – jedna hierarchia, dzięki której GUI łapie tylko AppError."""
+"""Definiuje błędy pokazywane w czytelnych komunikatach."""
 
 
 class AppError(Exception):

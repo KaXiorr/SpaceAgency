@@ -1,4 +1,4 @@
-"""Powiadomienia typu toast wjeżdżające z prawej strony ekranu."""
+"""Pokazuje krótkie komunikaty w oknie programu."""
 import tkinter as tk
 
 from gui.anim import tween
@@ -9,6 +9,8 @@ _STYLE = {"success": (C["success"], "✓"), "warning": (C["warn"], "!"), "error"
 
 
 class ToastManager:
+    """Wyświetla krótkie komunikaty o powodzeniu, błędach i ostrzeżeniach."""
+
     OFFSCREEN = 380.0
     MAX = 4
 

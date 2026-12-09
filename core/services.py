@@ -1,4 +1,4 @@
-"""Warstwa logiki biznesowej – niezależna od GUI. Repozytorium bazowe + serwisy domenowe."""
+"""Obsługuje zapisywanie danych i zasady działania misji."""
 import random
 from collections import defaultdict
 from datetime import date
@@ -12,7 +12,7 @@ from core.validation import validate_record
 
 
 class Repository:
-    """Wspólny CRUD dla tabel: walidacja wg FieldSpec, parametryzowane SQL, wpis do dziennika."""
+    """Wspólna obsługa dodawania, przeglądania, edycji i usuwania danych."""
     table = ""
     entity = ""
     fields = []
@@ -86,6 +86,7 @@ class Repository:
 
 # ====================================================================== RAKIETY I CZĘŚCI
 class RocketService(Repository):
+    """Udostępnia dane rakiet razem z ich częściami."""
     table, entity, fields = "Rockets", "Rakieta", S.ROCKET_FIELDS
 
     def load(self, rocket_id):
@@ -110,6 +111,7 @@ class RocketService(Repository):
 
 
 class PartService(Repository):
+    """Obsługuje części rakiet i sprawdza ich podstawowe zasady."""
     table, entity, fields = "RocketParts", "Część", S.PART_FIELDS
 
     def list_rows(self):
@@ -140,6 +142,7 @@ class PartService(Repository):
 
 # ====================================================================== PERSONEL I KONTRAKTY
 class EmployeeService(Repository):
+    """Obsługuje dane pracowników agencji."""
     table, entity, fields = "Employees", "Pracownik", S.EMPLOYEE_FIELDS
     label_keys = ("last_name",)
 
@@ -154,6 +157,7 @@ class EmployeeService(Repository):
 
 
 class ContractService(Repository):
+    """Obsługuje kontrakty i ich zmianę statusu."""
     table, entity, fields = "Contracts", "Kontrakt", S.CONTRACT_FIELDS
     label_keys = ("title",)
 
@@ -174,6 +178,7 @@ class ContractService(Repository):
 
 # ====================================================================== FINANSE
 class FinanceService(Repository):
+    """Zapisuje transakcje i oblicza saldo agencji."""
     table, entity, fields = "Transactions", "Transakcja", S.TX_FIELDS
     label_keys = ("description",)
 
@@ -195,6 +200,8 @@ class FinanceService(Repository):
 
 # ====================================================================== MISJE
 class MissionAnalysis:
+    """Przechowuje koszt, szansę powodzenia i załogę misji."""
+
     def __init__(self, breakdown, probability, issues, crew):
         self.breakdown, self.probability, self.issues, self.crew = breakdown, probability, issues, crew
 
@@ -204,6 +211,8 @@ class MissionAnalysis:
 
 
 class LaunchResult:
+    """Przechowuje wynik startu oraz jego rozliczenie finansowe."""
+
     def __init__(self, success, probability, roll, cost, reward, penalty):
         self.success, self.probability, self.roll = success, probability, roll
         self.cost, self.reward, self.penalty = cost, reward, penalty
@@ -214,6 +223,7 @@ class LaunchResult:
 
 
 class MissionService(Repository):
+    """Zarządza misjami, załogą, startem i anulowaniem."""
     table, entity, fields = "Missions", "Misja", S.MISSION_FIELDS
 
     def __init__(self, db, rockets, finance):
@@ -325,6 +335,7 @@ class MissionService(Repository):
 
     # ---- start i anulowanie
     def launch(self, mission_id, rng=None):
+        """Przeprowadza start i zapisuje jego wynik w historii oraz budżecie."""
         rng = rng or random
         mission = self.get(mission_id)
         if mission["status"] != S.MISSION_PLANNED:
@@ -381,6 +392,7 @@ class MissionService(Repository):
 
 # ====================================================================== HISTORIA, DZIENNIK, STATYSTYKI
 class HistoryService(Repository):
+    """Udostępnia zakończone misje zapisane w historii."""
     table, entity, fields = "MissionHistory", "Wpis historii", S.HISTORY_FIELDS
     label_keys = ("mission_name",)
     importable = False
@@ -390,6 +402,7 @@ class HistoryService(Repository):
 
 
 class AuditService(Repository):
+    """Udostępnia wpisy dziennika zmian."""
     table, entity, fields = "AuditLog", "Dziennik", []
     importable = False
 
@@ -398,6 +411,7 @@ class AuditService(Repository):
 
 
 class StatsService:
+    """Przygotowuje podsumowania i dane do wykresów."""
     def __init__(self, db):
         self.db = db
 
@@ -430,7 +444,7 @@ class StatsService:
 
 
 class ServiceHub:
-    """Kontener serwisów przekazywany do GUI – jedna instancja na aplikację."""
+    """Łączy wszystkie usługi, z których korzysta interfejs aplikacji."""
 
     def __init__(self, db):
         self.db = db

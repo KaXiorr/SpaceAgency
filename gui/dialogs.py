@@ -1,4 +1,4 @@
-"""Stylizowane okna komunikatów (zamiast systemowych messagebox) z płynnym pojawianiem się."""
+"""Tworzy okna z komunikatami i pytaniami do użytkownika."""
 import tkinter as tk
 from tkinter import ttk
 
@@ -10,6 +10,7 @@ _KINDS = {"info": (C["accent"], "i"), "success": (C["success"], "✓"), "warning
 
 
 def place_over(win, parent, vertical_ratio=0.33):
+    """Ustawia okno dialogowe na środku wskazanego okna."""
     win.update_idletasks()
     w, h = win.winfo_reqwidth(), win.winfo_reqheight()
     x = parent.winfo_rootx() + (parent.winfo_width() - w) // 2
@@ -18,6 +19,7 @@ def place_over(win, parent, vertical_ratio=0.33):
 
 
 def fade_in(win, duration=170):
+    """Pokazuje okno stopniowo, jeśli animacje są dostępne."""
     def step(t):
         win.attributes("-alpha", t)
     try:
@@ -28,6 +30,7 @@ def fade_in(win, duration=170):
 
 
 def restore_grab(prev):
+    """Przywraca obsługę kliknięć do poprzedniego okna."""
     try:
         if prev is not None and prev.winfo_exists():
             prev.grab_set()
@@ -36,6 +39,8 @@ def restore_grab(prev):
 
 
 class MessageDialog(tk.Toplevel):
+    """Wyświetla własne okno z komunikatem i przyciskami."""
+
     def __init__(self, parent, title, message, kind="info", buttons=None, default=0, cancel_value=None):
         top = parent.winfo_toplevel()
         super().__init__(top)
@@ -94,6 +99,7 @@ class MessageDialog(tk.Toplevel):
 
 
 def ask_yes_no(parent, title, message, kind="question", yes="Tak", no="Nie", danger=False):
+    """Pyta użytkownika o potwierdzenie i zwraca jego wybór."""
     dlg = MessageDialog(parent, title, message, kind,
                         [(no, False, "Secondary.TButton"), (yes, True, "Danger.TButton" if danger else "TButton")],
                         default=0 if danger else 1, cancel_value=False)
@@ -101,6 +107,7 @@ def ask_yes_no(parent, title, message, kind="question", yes="Tak", no="Nie", dan
 
 
 def _simple(kind):
+    """Przygotowuje prostą funkcję do pokazywania wybranego rodzaju komunikatu."""
     def show(parent, title, message):
         return MessageDialog(parent, title, message, kind, cancel_value=True).show()
     return show

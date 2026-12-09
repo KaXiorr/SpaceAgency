@@ -1,8 +1,12 @@
+"""Pokazuje zakończone misje i ich wyniki."""
+
 from gui.crud import CrudView
 from gui.widgets import Column, money, percent
 
 
 class HistoryView(CrudView):
+    """Pokazuje historię startów wraz z kosztami i rezultatami."""
+
     title = "Historia misji"
     subtitle = "Zakończone i anulowane misje z wynikiem finansowym."
     service_name = "history"

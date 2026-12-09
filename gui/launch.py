@@ -1,4 +1,4 @@
-"""Animacja startu rakiety: odliczanie, wznoszenie z dymem i płomieniem, wejście na orbitę lub eksplozja."""
+"""Pokazuje animację startu rakiety i wynik misji."""
 import math
 import random
 import time

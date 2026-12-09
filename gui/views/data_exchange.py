@@ -1,3 +1,5 @@
+"""Pozwala tworzyć raporty PDF oraz wymieniać dane CSV."""
+
 import importlib
 import os
 import subprocess
@@ -15,6 +17,7 @@ from gui.theme import C, style_text_widget
 
 
 def open_file(path):
+    """Otwiera wskazany plik w domyślnej aplikacji systemu."""
     try:
         if sys.platform.startswith("win"):
             os.startfile(path)  # noqa: S606
@@ -27,6 +30,8 @@ def open_file(path):
 
 
 class DataExchangeView(ttk.Frame):
+    """Obsługuje eksport i import CSV oraz generowanie raportów PDF."""
+
     title = "Raporty i dane"
 
     def __init__(self, parent, app):
